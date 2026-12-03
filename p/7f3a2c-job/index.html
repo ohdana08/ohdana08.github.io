@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>취업·면접 실전 패스 | BCC</title>
+<script>document.documentElement.className += " bcc-js";</script>
+<style>
+  :root{
+    --ink:#101820; --ink2:#3d4a55; --line:#dfe5ea; --bg:#f6f8fa;
+    --accent:#0f6b5c; --accent-ink:#0b4f44;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+       font-size:16px;line-height:1.65;word-break:keep-all}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  header.top{background:#fff;border-bottom:1px solid var(--line)}
+  header.top .wrap{padding-top:28px;padding-bottom:24px}
+  .eyebrow{margin:0 0 6px;font-size:13px;letter-spacing:.04em;color:var(--accent);font-weight:700}
+  h1{margin:0 0 10px;font-size:27px;line-height:1.35;letter-spacing:-.01em}
+  .lead{margin:0;color:var(--ink2);font-size:15.5px}
+  .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-block;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;
+        font-size:12.5px;color:var(--ink2)}
+  main{padding:28px 0 64px}
+  section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 6px;margin:0 0 18px}
+  h2{margin:0 0 6px;font-size:19px;letter-spacing:-.01em}
+  h2 .n{color:var(--accent);font-weight:800;margin-right:8px}
+  h3{margin:20px 0 8px;font-size:15.5px}
+  p{margin:0 0 12px}
+  .sub{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
+  ol,ul{margin:0 0 16px;padding-left:20px}
+  li{margin:0 0 7px}
+  table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:14.5px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+  th{background:#f2f6f8;font-weight:700;white-space:nowrap}
+  td.step{white-space:nowrap;color:var(--accent-ink);font-weight:700}
+  a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+  .note{border-left:3px solid var(--accent);background:#f1f8f6;padding:12px 14px;border-radius:0 8px 8px 0;
+        margin:0 0 16px;font-size:14.5px}
+  .note strong{color:var(--accent-ink)}
+  .io{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+  .io div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fbfcfd;font-size:14px}
+  .io b{display:block;font-size:12px;color:var(--accent);letter-spacing:.03em;margin-bottom:4px}
+  footer{padding:0 0 60px;color:var(--ink2);font-size:13.5px}
+  footer .wrap{border-top:1px solid var(--line);padding-top:18px}
+  .buyer{background:#fff;border:1px dashed #c4d2d8;border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 18px}
+  .kakao{display:inline-block;margin:2px 0 14px;padding:9px 14px;border-radius:8px;background:#fee500;color:#3c1e1e;
+         font-weight:700;font-size:14px;text-decoration:none}
+  @media (max-width:640px){
+    h1{font-size:23px} section{padding:18px 16px 4px} .io{grid-template-columns:1fr}
+    th,td{font-size:13.5px;padding:8px 6px} table{display:block;overflow-x:auto;white-space:nowrap}
+  }
+  @media print{
+    body{background:#fff} section{break-inside:avoid;border-color:#ccc} .kakao{display:none}
+    .bcc-js #bcc-lock{display:none !important}
+  }
+  .bcc-js body{overflow:hidden}
+  .bcc-js #bcc-pass-content{display:none}
+  .bcc-lock{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+            padding:20px;background:rgba(16,24,32,.62);backdrop-filter:blur(3px)}
+  .bcc-js .bcc-lock{display:flex}
+  .bcc-lock[hidden]{display:none}
+  .bcc-lock-card{width:100%;max-width:390px;background:#fff;border-radius:14px;padding:26px 22px 20px;
+                 box-shadow:0 18px 50px rgba(0,0,0,.28)}
+  .bcc-lock-card h2{margin:0 0 6px;font-size:18px}
+  .bcc-lock-card p{margin:0 0 14px;font-size:14px;color:var(--ink2)}
+  .bcc-lock-label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}
+  #bcc-lock-code{width:100%;padding:11px 12px;border:1px solid #c4d2d8;border-radius:8px;font-size:16px;
+                 letter-spacing:.06em;text-transform:uppercase}
+  #bcc-lock-code:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  #bcc-lock-submit{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:var(--accent);
+                   color:#fff;font-size:15.5px;font-weight:700;cursor:pointer}
+  #bcc-lock-submit:hover{background:var(--accent-ink)}
+  #bcc-lock-submit:disabled{background:#93a5a2;cursor:not-allowed}
+  #bcc-lock-msg{min-height:20px;margin:10px 0 0;font-size:13.5px;color:#a12b2b;font-weight:600}
+  .bcc-lock-help{margin:12px 0 0;font-size:12.5px;color:#66757f;line-height:1.55}
+  @media (prefers-reduced-motion:no-preference){
+    .bcc-lock-card{animation:bccIn .18s ease-out}
+    @keyframes bccIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<div id="bcc-lock" class="bcc-lock" role="dialog" aria-modal="true" aria-labelledby="bcc-lock-title" aria-describedby="bcc-lock-desc">
+  <div class="bcc-lock-card">
+    <h2 id="bcc-lock-title">패스코드를 입력해 주세요</h2>
+    <p id="bcc-lock-desc">구매 확인 후 받은 코드를 넣으면 이 페이지가 열립니다.</p>
+    <form id="bcc-lock-form" novalidate>
+      <label class="bcc-lock-label" for="bcc-lock-code">패스코드</label>
+      <input id="bcc-lock-code" name="code" type="text" inputmode="text" autocomplete="one-time-code"
+             autocapitalize="characters" spellcheck="false" aria-describedby="bcc-lock-msg">
+      <button id="bcc-lock-submit" type="submit">열기</button>
+      <p id="bcc-lock-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="bcc-lock-help">코드가 없으면 <a href="https://pf.kakao.com/_xbrxjxkxj/chat" target="_blank" rel="noopener">카톡 채널</a>로
+      결제 이름과 휴대전화 뒤 4자리를 보내 주세요. 영업일 기준 하루 안에 다시 보내 드립니다.</p>
+  </div>
+</div>
+
+<div id="bcc-pass-content">
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">취업·면접 실전 패스</p>
+    <h1>이력서에서 질문을 뽑고,<br>면접 답변까지 이어지는 순서</h1>
+    <p class="lead">취업 준비 코치 11종을 어떤 순서로 쓰고, 이력서의 경험을 어떤 질문으로 바꿔 넣을지 정리했습니다.
+      자기소개서 실전 워크북(PDF·DOCX)과 면접 검수표가 함께 들어갑니다.</p>
+    <div class="meta">
+      <span class="chip">코치 11종 실행 순서</span>
+      <span class="chip">이력서 맞춤 질문지 가이드</span>
+      <span class="chip">자기소개서 워크북 포함</span>
+      <span class="chip">29,000원</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="buyer">
+    <strong>이용 안내</strong> — 이 페이지는 구매자 본인 열람용입니다. 주소와 코드를 다른 사람에게 보내면 함께 열립니다.
+    주민등록번호·비밀번호·금융정보·다른 사람의 개인정보는 도구에 넣지 마세요. 도구에 넣는 답은 서버로 보내지 않고
+    쓰신 기기에만 저장됩니다.
+  </div>
+
+  <div class="note">
+    <strong>먼저 알아 두실 것.</strong> 코치 11종은 이미 사이트에서 누구나 무료로 쓰는 도구입니다.
+    패스가 파는 것은 <strong>순서, 이력서를 질문으로 바꾸는 방법, 검수 기준</strong>입니다.
+    서류 통과나 합격을 보장하지 않습니다.
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>네 단계로만 쓰세요</h2>
+    <p class="sub">지원할 공고 하나를 정하고, 그 공고에 대해서만 끝까지 가는 편이 낫습니다. 여러 공고를 동시에 벌이면 답이 섞입니다.</p>
+    <table>
+      <thead><tr><th>단계</th><th>쓰는 도구</th><th>남기는 것</th></tr></thead>
+      <tbody>
+        <tr><td class="step">1. 재료</td><td>20분 메타인지 → KSA 추출 → 직업가치관 월드컵</td><td>경험 3개, 지식·기술·태도 목록, 기준 가치 3개</td></tr>
+        <tr><td class="step">2. 직무</td><td>내 이력서로 채용 공고 3개 비교하기 → 직무분석 5요소 + 매핑표</td><td>공고별 요건, 내 경력 근거, 확인할 점</td></tr>
+        <tr><td class="step">3. 항목</td><td>자기소개서 7개 중 지원서에 있는 것만</td><td>항목별 1000자 초안</td></tr>
+        <tr><td class="step">4. 검증</td><td>다른 AI에 HR 관점으로 교차 검증 → 면접톡</td><td>지울 문장 목록, 꼬리질문 대비 3개</td></tr>
+      </tbody>
+    </table>
+    <p class="sub">2단계에서 '내 경력 근거'가 비는 요건은 3단계로 넘어가기 전에 지우세요. 면접에서 그 자리부터 질문이 들어옵니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>이력서 맞춤 질문지 가이드</h2>
+    <p class="sub">코치는 정해진 질문을 던집니다. 그 질문에 내 이력서의 경험을 미리 붙여 두면 답이 훨씬 빨리 나옵니다.
+      아래 순서로 '질문지 한 장'을 먼저 만드세요.</p>
+    <h3>① 이력서에서 경험 3개만 고르기</h3>
+    <p class="sub">기준은 셋입니다. ① 내가 판단한 순간이 있는가 ② 숫자나 기간이 있는가 ③ 결과가 남았는가.
+      셋 다 없는 경험은 3단계에서 쓸 수 없으니 과감히 빼세요.</p>
+    <h3>② 경험 하나를 네 칸으로 쪼개기</h3>
+    <div class="io">
+      <div><b>상황</b>언제, 어디서, 어떤 조건이었나</div>
+      <div><b>판단</b>무엇이 문제라고 봤고 왜 그렇게 정했나</div>
+      <div><b>행동</b>내가 직접 한 일 (내가 안 한 일은 빼기)</div>
+      <div><b>결과</b>숫자·기간·남은 변화</div>
+    </div>
+    <h3>③ 코치 질문에 붙일 소재표</h3>
+    <table>
+      <thead><tr><th>코치</th><th>미리 준비할 소재</th></tr></thead>
+      <tbody>
+        <tr><td>성격의 장점</td><td>같은 행동이 두 번 이상 반복된 사례 1개</td></tr>
+        <tr><td>직무 성장과정</td><td>그 직무를 고른 계기 + 그 뒤에 한 구체적 행동</td></tr>
+        <tr><td>협업과 갈등</td><td>의견이 부딪힌 장면 + 내가 바꾼 것</td></tr>
+        <tr><td>지원동기</td><td>회사가 하는 일 3개 중 내 경험과 겹치는 1개</td></tr>
+        <tr><td>입사 후 포부</td><td>첫 3개월에 배울 것 + 1년에 맡고 싶은 일</td></tr>
+        <tr><td>자기개발 경험</td><td>직무와 연결되는 학습 1개와 그 결과물</td></tr>
+        <tr><td>국내외 이슈</td><td>업계 기사 1개 + 내 의견 + 근거</td></tr>
+      </tbody>
+    </table>
+    <h3>④ 면접으로 넘길 3줄</h3>
+    <p class="sub">초안에서 <strong>숫자가 들어간 문장</strong>, <strong>내가 판단한 문장</strong>, <strong>회사 이름이 들어간 문장</strong>을
+      각각 하나씩 뽑아 두세요. 면접 질문은 대개 이 세 문장에서 나옵니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>취업 준비 코치 11개</h2>
+    <p class="sub">처음 한 번 이름·연락처를 넣으면 이 기기에서 바로 열립니다.</p>
+    <table>
+      <thead><tr><th>도구</th><th>쓰는 자리</th><th>분량</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://bccconsulting.kr/employment-tools/socratic-mentor/">소크라테스진로멘토</a></td><td>1단계 · 방향이 안 잡혔을 때 먼저</td><td>대화형</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=ksa-extract">KSA 추출</a></td><td>1단계 · 경험에서 지식·기술·태도 뽑기</td><td>질문 16 · 25분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=value-worldcup">직업가치관 월드컵</a></td><td>1단계 · 지원 기준 정하기</td><td>질문 11 · 10분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=job-analysis">직무분석 5요소 + 매핑표</a></td><td>2단계 · 공고와 내 경력 맞추기</td><td>질문 10 · 20분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=cover-motivation">자기소개서 · 지원동기</a></td><td>3단계</td><td>질문 7 · 20분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=cover-growth">자기소개서 · 직무 성장과정</a></td><td>3단계</td><td>질문 7 · 20분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=cover-strength">자기소개서 · 성격의 장점</a></td><td>3단계</td><td>질문 8 · 20분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=conflict-collab">자기소개서 · 협업과 갈등 극복</a></td><td>3단계</td><td>질문 8 · 20분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=self-development">자기소개서 · 자기개발 경험</a></td><td>3단계</td><td>질문 8 · 15분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=issue-opinion">자기소개서 · 국내외 이슈에 대한 생각</a></td><td>3단계</td><td>질문 8 · 15분</td></tr>
+        <tr><td><a href="https://bccconsulting.kr/tools/chatbots/?bot=cover-aspiration">자기소개서 · 입사 후 포부</a></td><td>3단계 · 마지막에</td><td>질문 5 · 15분</td></tr>
+      </tbody>
+    </table>
+    <h3>2단계에 함께 쓰는 무료 도구</h3>
+    <ul>
+      <li><a href="https://bccconsulting.kr/tools/job-compare/">내 이력서로 채용 공고 3개 비교하기</a> — 이력서는 브라우저 안에서만 비교합니다</li>
+      <li><a href="https://ai-job-metacognition-lab.jinjoopower.chatgpt.site/employment/metacognition">20분 메타인지</a> — 강점과 보완할 점 정리</li>
+      <li><a href="https://bcc-interview-talk.vercel.app/?utm_source=bcc_homepage&amp;utm_medium=ittools">면접톡</a> — 답변 3개 연습과 꼬리질문</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>자기소개서 실전 워크북</h2>
+    <p class="sub">37쪽 PDF와 편집 가능한 DOCX, ChatGPT 도구 5개와 Gemini 도구 5개가 든 ZIP입니다.
+      코치로 재료를 모은 뒤, 항목별 완성은 워크북 순서(경험 창고 → 5개 항목 → 회사·직무 조사 → HR 교차 검증)로 하세요.</p>
+    <p><a href="https://www.groble.im/products/KfVDLC">워크북 상품 페이지 열기</a> — 이미 워크북을 구매하셨다면 이 패스에서 다시 받지 않아도 됩니다.
+      중복 결제가 확인되면 차액 기준으로 환불해 드립니다.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>제출 전 검수표</h2>
+    <ol>
+      <li><strong>사실</strong> — 내가 하지 않은 일이 내 성과로 쓰이지 않았는가</li>
+      <li><strong>숫자</strong> — 기간·수치가 이력서와 같은가 (다른 숫자는 면접에서 바로 드러납니다)</li>
+      <li><strong>회사명</strong> — 다른 회사 이름이 남아 있지 않은가</li>
+      <li><strong>말투</strong> — 소리 내어 읽었을 때 내가 쓰지 않을 단어가 없는가</li>
+      <li><strong>단정</strong> — '반드시', '완벽하게', '최고' 같은 말을 지웠는가</li>
+      <li><strong>분량</strong> — 공고의 글자 수 제한 안에 들어가는가</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>자주 묻는 것</h2>
+    <h3>도구가 무료라는데 왜 돈을 내나요</h3>
+    <p class="sub">도구 값이 아니라 순서와 질문지·검수 기준, 워크북 값입니다. 도구만 쓰실 거라면 사이트에서 그대로 쓰셔도 됩니다.</p>
+    <h3>합격이나 서류 통과를 보장하나요</h3>
+    <p class="sub">보장하지 않습니다. 작성과 검수를 도울 뿐이고, 결과는 지원자 경험과 공고 적합성에 달려 있습니다.</p>
+    <h3>환불되나요</h3>
+    <p class="sub">결제 후 이 페이지를 열어 내용을 확인한 시점부터 디지털 콘텐츠 제공으로 봅니다.
+      중복 결제, 페이지가 열리지 않는 경우는 환불해 드립니다.</p>
+    <h3>패스코드를 잊었어요</h3>
+    <p class="sub">결제하실 때 쓴 이름과 휴대전화 뒤 4자리를 카톡 채널로 보내 주세요. 확인 후 다시 보내 드립니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>비즈니스커리어컨설팅 BCC · <a href="https://bccconsulting.kr/">bccconsulting.kr</a> ·
+      <a href="https://bccconsulting.kr/privacy.html">개인정보처리방침</a></p>
+    <p>이 패스는 AI 활용 실습 자료이며, 서류 통과·합격을 보장하지 않습니다.</p>
+  </div>
+</footer>
+</div><!-- /#bcc-pass-content -->
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   BCC 패스코드 잠금 (외부 라이브러리 0)
+   · 코드를 바꾸려면 PASSCODE 한 줄만 고치세요.
+   · 비교할 때 공백·하이픈을 지우고 대문자로 맞춥니다.
+   · 클라이언트 잠금입니다. 소스를 열면 내용이 보입니다(문서에 한계 명시).
+   ───────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+
+  var CONFIG = {
+    PASSCODE: "BCC-JOB-2026",    // ← 여기
+    MAX_TRIES: 5,
+    COOLDOWN_SEC: 30,
+    REMEMBER_MINUTES: 0
+  };
+
+  var STORE_KEY = "bcc_pass_job";
+  var root = document.documentElement;
+  var lock = document.getElementById("bcc-lock");
+  var content = document.getElementById("bcc-pass-content");
+  var form = document.getElementById("bcc-lock-form");
+  var input = document.getElementById("bcc-lock-code");
+  var msg = document.getElementById("bcc-lock-msg");
+  var submit = document.getElementById("bcc-lock-submit");
+  if (!lock || !form || !input) { return; }
+
+  var tries = 0;
+  var lockedUntil = 0;
+  var lastFocus = null;
+
+  function norm(v) {
+    return String(v || "").replace(/[\s\-_]/g, "").toUpperCase();
+  }
+
+  function remember(on) {
+    if (!CONFIG.REMEMBER_MINUTES) { return; }
+    try {
+      if (on) {
+        var until = Date.now() + CONFIG.REMEMBER_MINUTES * 60000;
+        window.localStorage.setItem(STORE_KEY, String(until));
+      } else {
+        window.localStorage.removeItem(STORE_KEY);
+      }
+    } catch (e) { /* 저장이 막힌 브라우저는 무시 */ }
+  }
+
+  function remembered() {
+    if (!CONFIG.REMEMBER_MINUTES) { return false; }
+    try {
+      var until = Number(window.localStorage.getItem(STORE_KEY) || 0);
+      return until > Date.now();
+    } catch (e) { return false; }
+  }
+
+  function unlock() {
+    root.className = root.className.replace(/\s*bcc-js\b/, "");
+    lock.hidden = true;
+    content.hidden = false;
+    remember(true);
+    var first = content.querySelector("a, button, input");
+    if (first && first.focus) { first.focus({ preventScroll: true }); }
+    document.title = document.title.replace(" | 잠김", "");
+  }
+
+  function fail(text) {
+    msg.textContent = text || "";
+    input.setAttribute("aria-invalid", text ? "true" : "false");
+    if (text) { input.select(); }
+  }
+
+  function open() {
+    lastFocus = document.activeElement;
+    lock.hidden = false;
+    input.focus({ preventScroll: true });
+  }
+
+  if (remembered()) { unlock(); } else { open(); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (Date.now() < lockedUntil) { return; }
+
+    if (norm(input.value) === norm(CONFIG.PASSCODE)) {
+      fail("");
+      unlock();
+      return;
+    }
+
+    tries += 1;
+    if (tries >= CONFIG.MAX_TRIES) {
+      lockedUntil = Date.now() + CONFIG.COOLDOWN_SEC * 1000;
+      submit.disabled = true;
+      input.disabled = true;
+      fail(CONFIG.COOLDOWN_SEC + "초 뒤에 다시 시도해 주세요.");
+      window.setTimeout(function () {
+        tries = 0;
+        lockedUntil = 0;
+        submit.disabled = false;
+        input.disabled = false;
+        fail("");
+        input.focus();
+      }, CONFIG.COOLDOWN_SEC * 1000);
+      return;
+    }
+    fail("코드가 맞지 않습니다. " + (CONFIG.MAX_TRIES - tries) + "번 더 시도할 수 있습니다.");
+  });
+
+  lock.addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") { return; }
+    var f = [input, submit].filter(function (el) { return el && !el.disabled; });
+    if (!f.length) { return; }
+    var i = f.indexOf(document.activeElement);
+    if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+})();
+</script>
+</body>
+</html>
