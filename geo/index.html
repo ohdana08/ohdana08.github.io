@@ -670,8 +670,8 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);margin-top:clamp(64p
             <li>결제 확인 후 72시간 이내 납품</li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-primary" href="#pricing" data-cta="apply" data-plan="full">정밀 진단 신청 <span class="arrow" aria-hidden="true">→</span></a>
-          <small>수정 적용은 몰 담당자 또는 개발자가 진행합니다. 저희는 가이드와 코드를 제공합니다.</small>
+          <a class="btn btn-primary" href="https://www.groble.im/products/2SmRQE" target="_blank" rel="noopener" data-cta="apply" data-plan="full">정밀 진단 결제하기 <span class="arrow" aria-hidden="true">→</span></a>
+          <small>그로블에서 카드·간편결제로 바로 결제합니다. 수정 적용은 몰 담당자 또는 개발자가 진행하고, 저희는 가이드와 코드를 제공합니다.</small>
         </article>
       </div>
     </div>
@@ -690,8 +690,8 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);margin-top:clamp(64p
           <p>상품 페이지 URL과 회신 주소를 남깁니다. 무료 미니 진단은 여기서 끝납니다.</p>
         </div>
         <div class="step">
-          <h3>확인·결제</h3>
-          <p>진단 가능 여부와 일정을 회신으로 확인하고, 결제 방법을 안내합니다.</p>
+          <h3>결제·접수</h3>
+          <p>정밀 진단은 그로블에서 카드·간편결제로 바로 결제합니다. 결제 후 진단할 상품 페이지 URL과 회신 이메일을 보내 주세요.</p>
         </div>
         <div class="step">
           <h3>진단</h3>
@@ -735,7 +735,7 @@ footer{padding:44px 0 56px;border-top:1px solid var(--line);margin-top:clamp(64p
         </details>
         <details>
           <summary>결제와 일정은 어떻게 되나요?</summary>
-          <p>신청 후 회신으로 진단 가능 여부와 일정을 확인하고, 결제 방법과 증빙 절차를 안내합니다. 결제가 확인된 시점부터 72시간을 계산합니다. 급한 일정은 신청 시 알려주시면 가능한 범위에서 조정합니다.</p>
+          <p>정밀 진단은 그로블 상품 페이지에서 카드·간편결제로 바로 결제합니다. 결제 후 그로블 메시지로 진단할 상품 페이지 URL과 회신 이메일을 보내 주시면, 영업일 1일 안에 진단 가능 여부와 일정을 회신합니다. 72시간은 결제가 확인된 시점부터 계산합니다. 급한 일정은 결제 전에 문의해 주시면 가능한 범위에서 조정합니다.</p>
         </details>
         <details>
           <summary>자료는 어떻게 보관하나요?</summary>
@@ -854,6 +854,12 @@ const CONTACT = {
   kakao: ""
 };
 
+/* 유료 결제 링크. 값이 있는 플랜은 모달 대신 해당 링크(그로블 결제 페이지)를 새 창으로 엽니다.
+   무료 미니 진단(data-plan="mini")은 여기에 넣지 않습니다. */
+const CHECKOUT = {
+  full: "https://www.groble.im/products/2SmRQE"
+};
+
 /* 공개용 문의 주소. 개인 전화번호·계좌번호는 이 파일에 넣지 않습니다. */
 const MAIL_TO = "ohdana08@gmail.com";
 
@@ -911,7 +917,7 @@ const MAIL_TO = "ohdana08@gmail.com";
     },
     full: {
       title: "GEO 정밀 진단 신청",
-      desc: "390,000원 · 상품 페이지 1개 · 결제 확인 후 72시간 납품입니다. 신청 후 가능 여부와 일정을 먼저 회신합니다.",
+      desc: "390,000원 · 상품 페이지 1개 · 결제 확인 후 72시간 납품입니다. 그로블에서 바로 결제하시거나, 이 신청서로 먼저 문의하실 수 있습니다.",
       label: "GEO 정밀 진단 390,000원 (20개 항목 · 수정 가이드 · 72시간)",
       subject: "[GEO 정밀 진단 신청] 390,000원"
     }
@@ -1096,10 +1102,27 @@ const MAIL_TO = "ohdana08@gmail.com";
   }
 
   /* ---------- 신청 버튼 ---------- */
-  document.querySelectorAll('[data-cta="apply"]').forEach(function (el) {
+  const applyCtAs = Array.prototype.slice.call(document.querySelectorAll('[data-cta="apply"]'));
+
+  applyCtAs.forEach(function (el) {
+    const plan = el.getAttribute("data-plan") || "mini";
+    const checkoutUrl = CHECKOUT[plan];
+    if (checkoutUrl && el.tagName === "A") {
+      el.setAttribute("href", checkoutUrl);
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener");
+    }
+  });
+
+  applyCtAs.forEach(function (el) {
     el.addEventListener("click", function (event) {
       event.preventDefault();
       const plan = el.getAttribute("data-plan") || "mini";
+      const checkoutUrl = CHECKOUT[plan];
+      if (checkoutUrl) {
+        window.open(checkoutUrl, "_blank", "noopener");
+        return;
+      }
       const url = withPlan(externalTarget(), plan);
       if (url) {
         if (url.indexOf("mailto:") === 0) { window.location.href = url; return; }
@@ -1184,7 +1207,9 @@ const MAIL_TO = "ohdana08@gmail.com";
 
 <!--
   운영 메모 (화면에 보이지 않음)
-  1. CONTACT.applyUrl 또는 CONTACT.kakao를 채우면 모든 신청 버튼이 그 링크로 바로 이동합니다(모달을 거치지 않음).
+  0. 유료 정밀 진단(data-plan="full")은 CHECKOUT.full의 그로블 결제 페이지로 새 창을 엽니다.
+     CHECKOUT에 값이 있는 플랜은 CONTACT.applyUrl·kakao보다 우선합니다. 무료 미니 진단은 기존 모달을 그대로 씁니다.
+  1. CONTACT.applyUrl 또는 CONTACT.kakao를 채우면 무료 플랜의 신청 버튼이 그 링크로 바로 이동합니다(모달을 거치지 않음).
      권장: Tally, Google Form, 크몽 상품 주소 중 1개.
      두 값이 모두 비어 있으면 버튼을 눌렀을 때 인페이지 신청 모달이 열리고,
      입력한 내용으로 신청 문구를 만들어 복사하거나 메일로 바로 보낼 수 있습니다.
