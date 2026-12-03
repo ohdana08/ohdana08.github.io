@@ -849,6 +849,9 @@
 
   ctaList.forEach(function (a) {
     a.addEventListener("click", function (e) {
+      if (CHECKOUT_URL && a.tagName === "A") {
+        return; /* href의 그로블 결제 페이지를 새 창으로 여는 기본 동작에 맡깁니다. */
+      }
       e.preventDefault();
       if (CHECKOUT_URL) {
         window.open(CHECKOUT_URL, "_blank", "noopener");

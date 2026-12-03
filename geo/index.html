@@ -1116,9 +1116,12 @@ const MAIL_TO = "ohdana08@gmail.com";
 
   applyCtAs.forEach(function (el) {
     el.addEventListener("click", function (event) {
-      event.preventDefault();
       const plan = el.getAttribute("data-plan") || "mini";
       const checkoutUrl = CHECKOUT[plan];
+      if (checkoutUrl && el.tagName === "A") {
+        return; /* href의 그로블 결제 페이지를 새 창으로 여는 기본 동작에 맡깁니다. */
+      }
+      event.preventDefault();
       if (checkoutUrl) {
         window.open(checkoutUrl, "_blank", "noopener");
         return;
