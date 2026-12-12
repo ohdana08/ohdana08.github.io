@@ -82,6 +82,7 @@
   button{font-family:inherit}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(18px,4.5vw,40px)}
   .serif{font-family:'Hahmlet','Pretendard Variable',Pretendard,serif}
+  .nowrap{white-space:nowrap}
 
   /* ── 상단 ── */
   header.top{
@@ -172,7 +173,7 @@
   .hero-card span{font-size:12.5px;color:var(--ink-2);line-height:1.6}
 
   /* ── 섹션 공통 ── */
-  section.band{padding:clamp(44px,7vw,76px) 0}
+  section.band{padding:clamp(44px,7vw,76px) 0;scroll-margin-top:66px}
   .band.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .sec-head{max-width:38em}
   .sec-step{
@@ -462,7 +463,7 @@
       <h1 class="hero-title serif">
         집에 같이 있어도<br>
         <em>혼자 있는 기분</em>,<br>
-        오늘만큼은 내 편이 필요할 때
+        오늘만큼은 내 편이 <span class="nowrap">필요할 때</span>
       </h1>
       <p class="hero-sub">
         평가도, 훈수도 없이 내 이야기를 끝까지 들어주는 <b>AI 대화 공간</b>.<br>
