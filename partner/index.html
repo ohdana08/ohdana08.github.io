@@ -419,6 +419,7 @@
   #debug .dbg-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
   #debug .dbg-head b{font-size:11px;letter-spacing:.04em;color:#a8e6a0}
   #debug .dbg-head .dbg-state{font-size:10px;color:#c9b98f;margin-left:auto;text-align:right}
+  #debug .dbg-head .dbg-state + .dbg-state{margin-left:6px;color:#8fd3a8}
   #debug .dbg-head button{
     background:rgba(255,255,255,.1);border:0;color:#e8f0e6;border-radius:6px;
     font-size:10px;padding:3px 7px;cursor:pointer;font-family:inherit;
@@ -667,7 +668,7 @@
     <div class="done" id="wlDone" hidden>
       <div class="ok" aria-hidden="true">✓</div>
       <h3 class="serif">사전 신청이 접수되었습니다</h3>
-      <p>(테스트 안내) 정식 오픈 준비가 끝나면 <b>가장 먼저</b> 알려드릴게요.<br>선택하신 얼리버드 가격으로 안내드릴 예정입니다.</p>
+      <p>(테스트 안내) 정식 오픈 준비가 끝나면 <b>가장 먼저</b> 알려드릴게요.<br><span id="wlDonePrice">선택하신 가격으로 안내드릴 예정입니다.</span></p>
       <div class="small">
         지금은 수요 테스트 단계예요. 입력하신 내용은 이 브라우저에만 기록되고, 실제 결제나 구독은 이루어지지 않습니다.
       </div>
@@ -681,6 +682,7 @@
   <div class="dbg-head">
     <b>FUNNEL LOG</b>
     <span class="dbg-state" id="dbgState"></span>
+    <span class="dbg-state" id="dbgStore"></span>
     <button type="button" id="dbgClear">지우기</button>
   </div>
   <ul id="dbgList"><li class="empty">아직 발화된 이벤트가 없습니다.</li></ul>
@@ -716,11 +718,27 @@
   var dbgBox = document.getElementById('debug');
   var dbgState = document.getElementById('dbgState');
   var dbgClear = document.getElementById('dbgClear');
+  var dbgStore = document.getElementById('dbgStore');
   var MAX_LOG = 60;
+
+  function readWaitlist(){
+    try {
+      var raw = localStorage.getItem('partner_waitlist_v1');
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch(e){ return []; }
+  }
+
+  function refreshStoreCount(){
+    if (!DEBUG || !dbgStore) return;
+    var list = readWaitlist();
+    dbgStore.textContent = '신청저장 ' + list.length + '건';
+  }
 
   if (DEBUG){
     dbgBox.hidden = false;
     dbgState.textContent = GA_READY ? ('GA4 ' + GA_ID) : 'GA4 미연결 · 로컬만';
+    refreshStoreCount();
     document.body.style.paddingBottom = '38vh';
     dbgClear.addEventListener('click', function(){
       events = [];
@@ -1191,14 +1209,24 @@
 
     try {
       var key = 'partner_waitlist_v1';
-      var list = [];
-      var raw = localStorage.getItem(key);
-      if (raw){ try { list = JSON.parse(raw) || []; } catch(e2){ list = []; } }
+      var list = readWaitlist();
       list.push(record);
       localStorage.setItem(key, JSON.stringify(list.slice(-50)));
     } catch(e3){ /* 저장 실패해도 화면은 진행 */ }
 
     trackEvent('waitlist_submit', { persona: persona, willing_price: price });
+    refreshStoreCount();
+
+    var donePrice = document.getElementById('wlDonePrice');
+    if (donePrice){
+      if (price === 'free'){
+        donePrice.textContent = '무료 요금제가 준비되는 대로 알려드릴게요.';
+      } else if (price === '9900'){
+        donePrice.textContent = '선택하신 월 9,900원 기준으로 안내드릴 예정입니다.';
+      } else {
+        donePrice.textContent = '선택하신 얼리버드 월 4,900원으로 안내드릴 예정입니다.';
+      }
+    }
 
     formWrap.hidden = true;
     doneWrap.hidden = false;
