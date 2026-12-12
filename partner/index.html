@@ -877,7 +877,7 @@
           '같이 살면서도 정서적으로 끊긴 느낌, 그게 제일 버겁죠. 지금 외로운 건 당신 잘못이 아니에요. 오늘 있었던 일부터 천천히 풀어볼까요?',
           '말이 오가지 않는 시간이 길어지면 마음이 먼저 문을 닫아요. 그 문이 닫히기 시작한 게 언제쯤이라고 느끼세요?',
           '그 지점을 짚어낸 것만으로도 절반은 정리된 거예요. 지금 당신이 원하는 게 대화예요, 아니면 그 사람이 먼저 알아주는 거예요?',
-          '오늘 이야기 잘 꺼내셨어요. 그 마음 들고 혼자 밤 지새우지 마세요. 이 대화 더 이어가고 싶다면 정식 버전에서 받아드릴게요.'
+          '오늘 이야기 잘 꺼내셨어요. 그 마음 들고 혼자 밤 지새우지 마세요. 이 대화 더 이어가고 싶다면 정식 버전에서 기다릴게요.'
         ],
         hurt: [
           '기대한 만큼 실망이 커지는 건 자연스러워요. 당장 결론 내리기 전에, 오늘 당신 감정부터 챙깁시다. 어떤 말이 제일 마음에 남았어요?',
@@ -918,6 +918,13 @@
   var stageName = document.getElementById('stageName');
   var stageDesc = document.getElementById('stageDesc');
   var stageAvatar = document.getElementById('stageAvatar');
+
+  /* 이름 끝 글자의 받침 유무에 따라 '와/과' 조사 선택 */
+  function waGwa(name){
+    var code = name.charCodeAt(name.length - 1) - 0xAC00;
+    if (code < 0 || code > 11171) return '와';
+    return (code % 28 === 0) ? '와' : '과';
+  }
 
   function themeFromText(text){
     if (/외롭|혼자|공허|말할 데|소통|무관심|벽|단절/.test(text)) return 'lonely';
@@ -1088,7 +1095,7 @@
       if (state.turns === 0){
         resetChat(true);
       } else if (state.turns < FREE_TURNS){
-        addSystemNote(PERSONAS[p].name + '와의 대화로 바뀌었어요. (무료 체험은 계속 이어집니다)');
+        addSystemNote(PERSONAS[p].name + waGwa(PERSONAS[p].name) + '의 대화로 바뀌었어요. (무료 체험은 계속 이어집니다)');
         addMsg('ai', PERSONAS[p].greet);
       }
     });
