@@ -1295,7 +1295,7 @@
     refreshStoreCount();
 
     var who = PERSONAS[persona] ? (PERSONAS[persona].name + ' · ' + PERSONAS[persona].role) : persona;
-    var detail = '신청 내용: <b>' + escapeHtml(who) + '</b> · <b>' + escapeHtml(ABP.price) + '</b> (' + escapeHtml(ABP.plan) + ')';
+    var detail = '신청 내용: <b>' + escapeHtml(who) + '</b> · <b>' + escapeHtml(ABP.price) + '</b> · ' + escapeHtml(ABP.plan);
 
     /* FORM_ENDPOINT 가 비어 있으면 외부 전송이 없으므로 그 한계를 그대로 밝힙니다 */
     if (!FORM_ENDPOINT){
