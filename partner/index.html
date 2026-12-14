@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf6f1">
-<title>내 편 AI 배우자 — 평가도, 훈수도 없이 끝까지 들어주는 대화</title>
-<meta name="description" content="집에 같이 있어도 혼자 있는 기분일 때. 평가도 훈수도 없이 내 이야기를 끝까지 들어주는 AI 대화 공간. 1분 무료 체험 후 오픈 알림을 신청할 수 있습니다.">
-<meta property="og:title" content="내 편 AI 배우자 — 오늘만큼은 내 편이 필요할 때">
-<meta property="og:description" content="평가도, 훈수도 없이 내 이야기를 끝까지 들어주는 AI 대화 공간. 4턴 무료 체험.">
+<title>내 편 AI 배우자 — '괜찮아' 하고 넘긴 말, 한 문장부터 꺼내보세요</title>
+<meta name="description" content="하루가 끝나도 머릿속에 남는 일이 있나요? 배우자에게 꺼내기 전, 있었던 일과 내 감정을 내 편 AI와 먼저 정리해 보세요. 판단이나 훈수 없이 내 말투로 첫 문장을 고쳐보는 10분 대화입니다.">
+<meta property="og:title" content="내 편 AI 배우자 — '괜찮아' 하고 넘긴 말, 한 문장부터 꺼내보세요">
+<meta property="og:description" content="하루가 끝나도 머릿속에 남는 일이 있나요? 내 편 AI와 먼저 정리해 보는 10분 대화. 4턴 무료 체험.">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex, nofollow"><!-- 수요 테스트 기간에는 색인하지 않습니다. 정식 오픈 시 index, follow 로 바꾸세요. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,7 +280,7 @@
   .paywall p{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.65}
   .paywall .price-row{display:flex;align-items:baseline;gap:8px;margin-top:14px}
   .paywall .price-row .now{font-size:22px;font-weight:800;color:var(--warm);letter-spacing:-.03em}
-  .paywall .price-row .was{font-size:13px;color:var(--ink-3);text-decoration:line-through}
+  .paywall .price-row .plan{font-size:12px;color:var(--ink-3)}
   .paywall .pay-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .paywall .pay-actions .btn{font-size:14px;padding:12px 18px;border-radius:11px;flex:1 1 auto}
   .paywall .pay-actions .btn.ghost{flex:0 0 auto;font-size:13px;padding:12px 14px}
@@ -391,6 +391,14 @@
   .opt:has(input:checked){border-color:var(--warm);background:color-mix(in srgb,var(--warm) 6%, var(--card));color:var(--ink)}
   .opt b{font-weight:600}
   .opt .sub{font-size:11px;color:var(--ink-3);margin-left:auto;white-space:nowrap}
+  .price-fixed{
+    display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+    border:1.5px solid color-mix(in srgb,var(--warm) 26%, var(--line));
+    background:color-mix(in srgb,var(--warm) 5%, var(--card));
+    border-radius:12px;padding:11px 13px;
+  }
+  .price-fixed b{font-size:16px;font-weight:800;color:var(--warm);letter-spacing:-.02em}
+  .price-fixed span{font-size:11.5px;color:var(--ink-3);margin-left:auto}
   .input{
     width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--bg);
     color:var(--ink);padding:12px 13px;font-family:inherit;font-size:14px;outline:none;
@@ -427,6 +435,8 @@
     background:rgba(255,255,255,.1);border:0;color:#e8f0e6;border-radius:6px;
     font-size:10px;padding:3px 7px;cursor:pointer;font-family:inherit;
   }
+  #debug .dbg-meta{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.1);font-size:10.5px;color:#c9b98f}
+  #debug .dbg-meta #dbgAb{color:#a8e6a0;font-weight:700}
   #debug ul{list-style:none;margin:0;padding:6px 10px 10px;overflow-y:auto}
   #debug li{padding:3px 0;border-bottom:1px dashed rgba(255,255,255,.08);word-break:break-all}
   #debug li:last-child{border-bottom:0}
@@ -452,7 +462,7 @@
         <span>수요 테스트 · 오픈 준비 중</span>
       </span>
     </a>
-    <button class="top-cta" id="topCta" type="button">오픈 알림 신청</button>
+    <button class="top-cta" id="topCta" type="button">출시 안내 신청</button>
   </div>
 </header>
 
@@ -462,21 +472,14 @@
   <section class="hero">
     <div class="wrap">
       <span class="eyebrow"><i aria-hidden="true"></i>1분 무료 체험 · 4턴</span>
-      <h1 class="hero-title serif">
-        집에 같이 있어도<br>
-        <em>혼자 있는 기분</em>,<br>
-        오늘만큼은 내 편이 <span class="nowrap">필요할 때</span>
-      </h1>
-      <p class="hero-sub">
-        평가도, 훈수도 없이 내 이야기를 끝까지 들어주는 <b>AI 대화 공간</b>.<br>
-        하루 끝에 누구에게도 못 한 말, 여기서는 다 꺼내도 괜찮아요.
-      </p>
+      <h1 class="hero-title serif"><em>'괜찮아'</em> 하고 넘긴 말, <br>한 문장부터 <span class="nowrap">꺼내보세요</span></h1>
+      <p class="hero-sub">하루가 끝나도 머릿속에 남는 일이 있나요? 배우자에게 꺼내기 전, 있었던 일과 내 감정을 내 편 AI와 먼저 정리해 보세요. 판단이나 훈수 없이 내 말투로 첫 문장을 고쳐보는 <b>10분 대화</b>입니다.</p>
       <div class="hero-actions">
         <button class="btn" id="heroCta" type="button" data-scroll="#experience">
           지금 바로 1분 체험하기
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v14m0 0 6-6m-6 6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <button class="btn ghost" type="button" data-scroll="#offer">가격·오픈 알림 먼저 보기</button>
+        <button class="btn ghost" type="button" data-scroll="#offer">가격·출시 안내 먼저 보기</button>
       </div>
       <p class="hero-note">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.3 3 7.7 7.5 9 4.5-1.3 7.5-4.7 7.5-9V6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -558,18 +561,17 @@
   <section class="band" id="offer">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-step"><i aria-hidden="true"></i>전환 · 오픈 알림</span>
-        <h2 class="sec-title serif">정식 오픈, 가장 먼저 알려드릴게요</h2>
-        <p class="sec-desc">지금은 결제 없이 <b>알림만 신청</b>하는 단계입니다. 얼리버드 신청자에게 먼저 오픈 소식과 할인가를 안내할 예정이에요.</p>
+        <span class="sec-step"><i aria-hidden="true"></i>전환 · 출시 안내</span>
+        <h2 class="sec-title serif">정식 출시, 가장 먼저 알려드릴게요</h2>
+        <p class="sec-desc">지금은 결제 없이 <b>안내만 신청</b>하는 단계입니다. 신청하신 분께 가장 먼저 출시 소식과 확정된 가격을 보내드릴게요.</p>
       </div>
 
       <div class="offer">
         <div class="price-card">
-          <span class="label">정식 출시 예정</span>
+          <span class="label" data-ab-plan>창립 멤버 (1회 결제)</span>
           <div class="price-main">
-            <span class="amt">9,900<small>원 / 월</small></span>
-            <span class="was">얼리버드 4,900원</span>
-            <span class="badge-eb">얼리버드 50%</span>
+            <span class="amt"><span data-ab-amt>1회 49,000</span><small>원</small></span>
+            <span class="badge-eb">출시 예정</span>
           </div>
           <ul class="price-list">
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>하루 몇 번이든, 원할 때 바로 대화</span></li>
@@ -578,8 +580,8 @@
             <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>대화는 비공개 · 기기 밖으로 공유되지 않음</span></li>
           </ul>
           <div class="price-actions">
-            <button class="btn block" type="button" data-open-waitlist>월 4,900원 오픈 알림 받기</button>
-            <p class="price-fine">지금은 결제가 없습니다. 오픈 시점에 안내만 받는 사전신청이에요.</p>
+            <button class="btn block" type="button" data-open-waitlist>출시 안내 받기</button>
+            <p class="price-fine">현재는 출시 안내 신청만 받으며 결제되지 않습니다.</p>
           </div>
         </div>
 
@@ -587,9 +589,9 @@
           <h3 class="serif">신청하면 이렇게 진행돼요</h3>
           <ol class="flow">
             <li><span><b>원하는 대화 상대 선택</b>어떤 페르소나와 이야기하고 싶은지 알려주세요.</span></li>
-            <li><span><b>지불 의향 가격대 선택</b>무료만 / 월 4,900원 / 월 9,900원 중 솔직하게 골라주세요.</span></li>
-            <li><span><b>알림 받을 연락처 남기기</b>이메일 또는 카카오톡 ID. 오픈 소식만 보내요.</span></li>
-            <li><span><b>오픈 소식 받기</b>정식 오픈 준비가 끝나면 가장 먼저 안내드립니다.</span></li>
+            <li><span><b>가격과 플랜 확인</b>신청 화면에서 안내받으실 가격을 그대로 확인해요.</span></li>
+            <li><span><b>알림 받을 연락처 남기기</b>이메일 또는 카카오톡 ID. 출시 소식만 보내요.</span></li>
+            <li><span><b>출시 소식 받기</b>정식 출시 준비가 끝나면 가장 먼저 안내드립니다.</span></li>
           </ol>
           <p class="flow-note">현재는 수요 테스트 단계로, 실제 결제나 구독은 이루어지지 않습니다.</p>
         </div>
@@ -632,8 +634,8 @@
     <div id="wlFormWrap">
       <div class="modal-head">
         <div>
-          <h3 id="wlTitle" class="serif">오픈 알림 신청</h3>
-          <p>세 가지만 알려주시면, 정식 오픈 때 가장 먼저 안내드릴게요.</p>
+          <h3 id="wlTitle" class="serif">출시 안내 신청</h3>
+          <p>세 가지만 알려주시면, 정식 출시 때 가장 먼저 안내드릴게요.</p>
         </div>
         <button class="x-btn" type="button" id="wlClose" aria-label="닫기">×</button>
       </div>
@@ -649,12 +651,12 @@
         </div>
 
         <div class="field">
-          <label id="lblPrice">② 지불 의향 가격대 <span class="hint">솔직하게 골라주세요</span></label>
-          <div class="opts" role="radiogroup" aria-labelledby="lblPrice">
-            <label class="opt"><input type="radio" name="price" value="free"><b>무료만 쓸게요</b><span class="sub">0원</span></label>
-            <label class="opt"><input type="radio" name="price" value="4900" checked><b>월 4,900원</b><span class="sub">얼리버드</span></label>
-            <label class="opt"><input type="radio" name="price" value="9900"><b>월 9,900원</b><span class="sub">정식가</span></label>
+          <label id="lblPrice">② 안내받으실 가격 <span class="hint">지금 신청해도 결제는 없어요</span></label>
+          <div class="price-fixed" role="group" aria-labelledby="lblPrice">
+            <b data-ab-price>1회 49,000원</b>
+            <span data-ab-plan>창립 멤버 (1회 결제)</span>
           </div>
+          <input type="hidden" name="price" id="wlPriceValue" value="49000">
         </div>
 
         <div class="field">
@@ -663,18 +665,16 @@
           <p class="err" id="contactErr" hidden>이메일이나 카카오톡 ID를 한 가지는 남겨 주세요.</p>
         </div>
 
-        <button class="btn block" type="submit">사전 신청 보내기</button>
-        <p class="legal">오픈 안내 외에는 보내지 않아요. 언제든 철회할 수 있습니다.</p>
+        <button class="btn block" type="submit">출시 안내 신청하기</button>
+        <p class="legal">출시 안내 외에는 보내지 않아요. 언제든 철회할 수 있습니다.</p>
       </form>
     </div>
 
     <div class="done" id="wlDone" hidden>
       <div class="ok" aria-hidden="true">✓</div>
-      <h3 class="serif">사전 신청이 접수되었습니다</h3>
-      <p>(테스트 안내) 정식 오픈 준비가 끝나면 <b>가장 먼저</b> 알려드릴게요.<br><span id="wlDonePrice">선택하신 가격으로 안내드릴 예정입니다.</span></p>
-      <div class="small">
-        지금은 수요 테스트 단계예요. 입력하신 내용은 이 브라우저에만 기록되고, 실제 결제나 구독은 이루어지지 않습니다.
-      </div>
+      <h3 class="serif">출시 안내 신청 완료</h3>
+      <p id="wlDoneMsg">출시 안내 신청이 기록되었습니다. 실제 결제는 진행되지 않습니다.</p>
+      <div class="small" id="wlDoneDetail">신청 내용을 이 브라우저에 저장했습니다.</div>
       <button class="btn block" type="button" id="wlDoneClose">확인</button>
     </div>
   </div>
@@ -688,6 +688,10 @@
     <span class="dbg-state" id="dbgStore"></span>
     <button type="button" id="dbgClear">지우기</button>
   </div>
+  <div class="dbg-meta">
+    <span id="dbgAb">AB: -</span>
+    <span id="dbgForm">수신 폼: 미연결 (로컬 저장)</span>
+  </div>
   <ul id="dbgList"><li class="empty">아직 발화된 이벤트가 없습니다.</li></ul>
 </div>
 
@@ -696,12 +700,15 @@
   'use strict';
 
   /* ══════════════════════════════════════════════
-     GA4 설정
-     · 아래 GA_ID 에 측정 ID(G-XXXXXXXXXX)를 넣으면 즉시 수집이 시작됩니다.
-     · 지금은 더미 값이라 실제 요청은 나가지 않고, 로컬 로그에만 쌓입니다.
-     · ?debug=1 로 열면 화면 하단에서 발화 로그를 바로 볼 수 있습니다.
+     설정 — 아래 두 값만 채우면 바로 수집·수신이 시작됩니다.
+     · GA_ID        : GA4 측정 ID. G-XXXXXXXXXX 를 실제 ID로 바꾸면 즉시 수집됩니다.
+     · FORM_ENDPOINT: 출시 안내 신청을 받을 폼 주소(구글폼·Tally·Formspree 등).
+                      비워 두면 이 브라우저에만 저장하고, 확인 문구와 ?debug=1 화면에도
+                      외부로 전송되지 않았다고 그대로 표시합니다.
+     · ?debug=1 로 열면 화면 하단에서 발화 로그·배정된 A/B·수신 폼 상태를 볼 수 있습니다.
      ══════════════════════════════════════════════ */
   var GA_ID = 'G-XXXXXXXXXX';
+  var FORM_ENDPOINT = '';   // 예) 'https://formspree.io/f/abcdwxyz'
   var GA_READY = /^G-[A-Z0-9]{6,}$/i.test(GA_ID) && GA_ID.indexOf('XXXX') === -1;
 
   if (GA_READY){
@@ -716,12 +723,51 @@
   }
 
   var DEBUG = /[?&]debug=1(?:&|$)/.test(location.search);
+
+  /* ══════════════════════════════════════════════
+     A/B 배정 — 가격 조건만 다르고 나머지 문구는 동일합니다.
+     · ?ab=a / ?ab=b : 지정한 조건으로 고정 (검증·스크린샷용)
+     · 파라미터가 없으면 localStorage(partner_ab_v1)에 저장된 값을 쓰고,
+       처음 방문이면 50:50으로 한 번만 뽑아 저장합니다.
+     ══════════════════════════════════════════════ */
+  var AB_KEY = 'partner_ab_v1';
+  var AB_VARIANTS = {
+    a: { key: 'a', code: '49000', amt: '1회 49,000', price: '1회 49,000원', plan: '창립 멤버 (1회 결제)' },
+    b: { key: 'b', code: '9900',  amt: '월 9,900',  price: '월 9,900원',  plan: '월 구독' }
+  };
+
+  function readStoredAb(){
+    try {
+      var v = localStorage.getItem(AB_KEY);
+      return (v === 'a' || v === 'b') ? v : null;
+    } catch(e){ return null; }
+  }
+
+  function resolveAbVariant(){
+    var q = null;
+    try { q = new URLSearchParams(location.search).get('ab'); } catch(e){ q = null; }
+    if (q === 'a' || q === 'b'){
+      try { localStorage.setItem(AB_KEY, q); } catch(e){}
+      return q;
+    }
+    var stored = readStoredAb();
+    if (stored) return stored;
+    var pick = (Math.random() < 0.5) ? 'a' : 'b';
+    try { localStorage.setItem(AB_KEY, pick); } catch(e){}
+    return pick;
+  }
+
+  var abVariant = resolveAbVariant();
+  var ABP = AB_VARIANTS[abVariant];
+
   var events = [];
   var dbgList = document.getElementById('dbgList');
   var dbgBox = document.getElementById('debug');
   var dbgState = document.getElementById('dbgState');
   var dbgClear = document.getElementById('dbgClear');
   var dbgStore = document.getElementById('dbgStore');
+  var dbgAb = document.getElementById('dbgAb');
+  var dbgForm = document.getElementById('dbgForm');
   var MAX_LOG = 60;
 
   function readWaitlist(){
@@ -741,6 +787,8 @@
   if (DEBUG){
     dbgBox.hidden = false;
     dbgState.textContent = GA_READY ? ('GA4 ' + GA_ID) : 'GA4 미연결 · 로컬만';
+    dbgAb.textContent = 'AB: ' + abVariant;
+    dbgForm.textContent = FORM_ENDPOINT ? '수신 폼: 연결됨' : '수신 폼: 미연결 (로컬 저장)';
     refreshStoreCount();
     document.body.style.paddingBottom = '38vh';
     dbgClear.addEventListener('click', function(){
@@ -778,9 +826,9 @@
     });
   }
 
-  /* 퍼널 이벤트 발화 (GA4 + 로컬 로그) */
+  /* 퍼널 이벤트 발화 (GA4 + 로컬 로그) — 모든 이벤트에 ab_variant 를 함께 싣습니다 */
   function trackEvent(name, params){
-    params = params || {};
+    params = Object.assign({ ab_variant: abVariant }, params || {});
     events.push({ name: name, params: params, time: fmtTime(new Date()) });
     if (events.length > MAX_LOG) events.shift();
     try {
@@ -1005,13 +1053,13 @@
     card.appendChild(p);
 
     var pr = el('div', 'price-row');
-    var now = el('span', 'now', '월 4,900원');
-    var was = el('span', 'was', '정식가 9,900원');
-    pr.appendChild(now); pr.appendChild(was);
+    var now = el('span', 'now', ABP.price);
+    var plan = el('span', 'plan', ABP.plan);
+    pr.appendChild(now); pr.appendChild(plan);
     card.appendChild(pr);
 
     var acts = el('div', 'pay-actions');
-    var b1 = el('button', 'btn', '오픈 알림 받기');
+    var b1 = el('button', 'btn', '출시 안내 받기');
     b1.type = 'button';
     b1.addEventListener('click', function(){ openWaitlist('paywall'); });
     var b2 = el('button', 'btn ghost', '처음부터 다시');
@@ -1038,7 +1086,7 @@
 
   function lockComposer(){
     inputEl.disabled = true;
-    inputEl.placeholder = '무료 체험 4턴을 모두 사용했어요 · 사전신청하면 오픈 소식을 먼저 받아요';
+    inputEl.placeholder = '무료 체험 4턴을 모두 사용했어요 · 출시 안내를 신청하면 소식을 먼저 받아요';
     sendBtn.disabled = true;
   }
 
@@ -1159,7 +1207,24 @@
   var contactErr = document.getElementById('contactErr');
   var lastFocus = null;
 
-  var PRICE_LABEL = { free: '무료만', '4900': '월 4,900원', '9900': '월 9,900원' };
+  /* 배정된 A/B 조건을 화면에 반영 (가격·플랜 문구만 바뀝니다) */
+  function applyAbToDom(){
+    document.querySelectorAll('[data-ab-price]').forEach(function(n){ n.textContent = ABP.price; });
+    document.querySelectorAll('[data-ab-plan]').forEach(function(n){ n.textContent = ABP.plan; });
+    document.querySelectorAll('[data-ab-amt]').forEach(function(n){ n.textContent = ABP.amt; });
+    var priceInput = document.getElementById('wlPriceValue');
+    if (priceInput) priceInput.value = ABP.code;
+    document.documentElement.setAttribute('data-ab', abVariant);
+  }
+
+  function finishSubmit(msg, detailHtml){
+    var doneMsg = document.getElementById('wlDoneMsg');
+    var doneDetail = document.getElementById('wlDoneDetail');
+    if (doneMsg) doneMsg.textContent = msg;
+    if (doneDetail) doneDetail.innerHTML = detailHtml;
+    formWrap.hidden = true;
+    doneWrap.hidden = false;
+  }
 
   function openWaitlist(from){
     trackEvent('cta_waitlist_click', { from: from || 'unknown', persona: state.persona });
@@ -1197,7 +1262,6 @@
   wlForm.addEventListener('submit', function(e){
     e.preventDefault();
     var persona = (wlForm.querySelector('input[name="persona"]:checked') || {}).value || state.persona;
-    var price = (wlForm.querySelector('input[name="price"]:checked') || {}).value || '4900';
     var contact = (contactEl.value || '').trim();
 
     if (contact.length < 3){
@@ -1209,9 +1273,12 @@
 
     var record = {
       ts: new Date().toISOString(),
+      ab_variant: abVariant,
       persona: persona,
-      willing_price: price,
-      willing_price_label: PRICE_LABEL[price] || price,
+      plan: ABP.plan,
+      price_code: ABP.code,
+      price_label: ABP.price,
+      willing_price: ABP.code,
       contact: contact,
       utm: getUtm(),
       ref: document.referrer || ''
@@ -1224,26 +1291,53 @@
       localStorage.setItem(key, JSON.stringify(list.slice(-50)));
     } catch(e3){ /* 저장 실패해도 화면은 진행 */ }
 
-    trackEvent('waitlist_submit', { persona: persona, willing_price: price });
+    trackEvent('waitlist_submit', { ab_variant: abVariant, persona: persona, willing_price: ABP.code });
     refreshStoreCount();
 
-    var donePrice = document.getElementById('wlDonePrice');
-    if (donePrice){
-      if (price === 'free'){
-        donePrice.textContent = '무료 요금제가 준비되는 대로 알려드릴게요.';
-      } else if (price === '9900'){
-        donePrice.textContent = '선택하신 월 9,900원 기준으로 안내드릴 예정입니다.';
-      } else {
-        donePrice.textContent = '선택하신 얼리버드 월 4,900원으로 안내드릴 예정입니다.';
-      }
+    var who = PERSONAS[persona] ? (PERSONAS[persona].name + ' · ' + PERSONAS[persona].role) : persona;
+    var detail = '신청 내용: <b>' + escapeHtml(who) + '</b> · <b>' + escapeHtml(ABP.price) + '</b> (' + escapeHtml(ABP.plan) + ')';
+
+    /* FORM_ENDPOINT 가 비어 있으면 외부 전송이 없으므로 그 한계를 그대로 밝힙니다 */
+    if (!FORM_ENDPOINT){
+      finishSubmit(
+        '출시 안내 신청이 기록되었습니다. 실제 결제는 진행되지 않습니다.',
+        detail + '<br>지금은 이 브라우저에만 저장되며, 외부로 전송되지는 않습니다.'
+      );
+      return;
     }
 
-    formWrap.hidden = true;
-    doneWrap.hidden = false;
+    var submitBtn = wlForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    var body = new FormData();
+    body.append('ab_variant', abVariant);
+    body.append('persona', persona);
+    body.append('price', ABP.code);
+    body.append('plan', ABP.plan);
+    body.append('contact', contact);
+    body.append('utm', JSON.stringify(getUtm()));
+    body.append('ref', document.referrer || '');
+
+    fetch(FORM_ENDPOINT, { method: 'POST', body: body })
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        finishSubmit(
+          '출시 안내 신청이 접수되었습니다. 실제 결제는 진행되지 않습니다.',
+          detail + '<br>신청 내용이 전달되었습니다.'
+        );
+      })
+      .catch(function(){
+        finishSubmit(
+          '신청 내용은 이 브라우저에 기록되었습니다. 전송은 완료되지 않았습니다.',
+          detail + '<br>외부 전송에 실패해 이 브라우저에만 저장되어 있습니다.'
+        );
+      })
+      .then(function(){ if (submitBtn) submitBtn.disabled = false; });
   });
 
   /* 시작 */
   document.getElementById('year').textContent = new Date().getFullYear();
+  applyAbToDom();
   renderPersona();
   resetChat();
 
